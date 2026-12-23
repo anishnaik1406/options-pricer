@@ -1,7 +1,10 @@
 #include <iostream>
 #include <iomanip> 
 #include <cmath>
+#include <cstdio>
 #include "black_scholes.hpp"
+#include "monte_carlo.hpp"
+
 using namespace std;
 
 
@@ -40,6 +43,12 @@ int main() {
     cout<<"expected otm call: 0\n";
     cout<<endl;
 
-
+    cout<<"Testing monte carlo"<<endl;
+    cout << fixed << setprecision(4);
+    
+    cout<<"n=1000 mc="<<mc_call(100, 100, 0.05, 0.2, 1, 1000, 42)<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" error "<<mc_call(100, 100, 0.05, 0.2, 1, 1000, 42)-10.4506<<endl;
+    cout<<"n=10000 mc="<<mc_call(100, 100, 0.05, 0.2, 1, 10000, 42)<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" error "<<mc_call(100, 100, 0.05, 0.2, 1, 10000, 42)-10.4506<<endl;
+    cout<<"n=100000 mc="<<mc_call(100, 100, 0.05, 0.2, 1, 100000, 42)<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" error "<<mc_call(100, 100, 0.05, 0.2, 1, 100000, 42)-10.4506<<endl;
+    cout<<"n=1000000 mc="<<mc_call(100, 100, 0.05, 0.2, 1, 1000000, 42)<<" bs= "<<bs_call(100,100,0.05,0.2,1)<<" error "<<mc_call(100, 100, 0.05, 0.2, 1, 1000000, 42)-10.4506<<endl;
     return 0;
 }
