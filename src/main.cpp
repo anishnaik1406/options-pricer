@@ -46,9 +46,19 @@ int main() {
     cout<<"Testing monte carlo"<<endl;
     cout << fixed << setprecision(4);
     
-    cout<<"n=1000 mc="<<mc_call(100, 100, 0.05, 0.2, 1, 1000, 42)<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" error "<<mc_call(100, 100, 0.05, 0.2, 1, 1000, 42)-10.4506<<endl;
-    cout<<"n=10000 mc="<<mc_call(100, 100, 0.05, 0.2, 1, 10000, 42)<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" error "<<mc_call(100, 100, 0.05, 0.2, 1, 10000, 42)-10.4506<<endl;
-    cout<<"n=100000 mc="<<mc_call(100, 100, 0.05, 0.2, 1, 100000, 42)<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" error "<<mc_call(100, 100, 0.05, 0.2, 1, 100000, 42)-10.4506<<endl;
-    cout<<"n=1000000 mc="<<mc_call(100, 100, 0.05, 0.2, 1, 1000000, 42)<<" bs= "<<bs_call(100,100,0.05,0.2,1)<<" error "<<mc_call(100, 100, 0.05, 0.2, 1, 1000000, 42)-10.4506<<endl;
+    MCResult mc1=mc_call(100, 100, 0.05, 0.2, 1, 1000, 42);
+    MCResult mc2=mc_call(100, 100, 0.05, 0.2, 1, 10000, 42);
+    MCResult mc3=mc_call(100, 100, 0.05, 0.2, 1, 100000, 42);
+    MCResult mc4=mc_call(100, 100, 0.05, 0.2, 1, 1000000, 42);
+
+
+    cout<<"n=1000:"<<endl<<"mc="<<mc1.price<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" std_error "<<mc1.std_err<<endl;
+    cout<<"CI:"<<"["<<mc1.price- 1.96*mc1.std_err<<","<<mc1.price+ 1.96*mc1.std_err<<"]"<<endl;
+    cout<<"n=10000:"<<endl<<"mc="<<mc2.price<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" std_error "<<mc2.std_err<<endl;
+    cout<<"CI:"<<"["<<mc2.price- 1.96*mc2.std_err<<","<<mc2.price+ 1.96*mc2.std_err<<"]"<<endl;
+    cout<<"n=100000:"<<endl<<"mc="<<mc3.price<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" std_error "<<mc3.std_err<<endl;
+    cout<<"CI:"<<"["<<mc3.price- 1.96*mc3.std_err<<","<<mc3.price+ 1.96*mc3.std_err<<"]"<<endl;
+    cout<<"n=1000000:"<<endl<<"mc="<<mc4.price<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" std_error "<<mc4.std_err<<endl;
+    cout<<"CI:"<<"["<<mc4.price- 1.96*mc4.std_err<<","<<mc4.price+ 1.96*mc4.std_err<<"]"<<endl;
     return 0;
 }
