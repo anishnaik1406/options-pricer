@@ -6,3 +6,4 @@ struct MCResult {
 };
 MCResult mc_call(double S, double K, double r, double sigma, double T, int n_paths, unsigned seed);
 MCResult mc_put(double S, double K, double r, double sigma, double T, int n_paths, unsigned seed);
+MCResult mc_call_antithetic(double S, double K, double r, double sigma, double T, int n_paths, unsigned seed);

@@ -58,3 +58,30 @@ MCResult mc_put(double S, double K, double r, double sigma, double T, int n_path
     res.std_err=std_err;
     return res;
 }
+
+MCResult mc_call_antithetic(double S, double K, double r, double sigma, double T, int n_paths, unsigned seed){
+    std::mt19937_64 rng(seed);
+    std::normal_distribution<double> Z(0.0, 1.0);
+
+    const double drift = (r - 0.5 * sigma * sigma) * T;
+    const double vol = sigma * sqrt(T);
+
+    double sum = 0,sum_sq=0;
+    MCResult res;
+    const double disc = std::exp(-r * T);
+    for (int i = 0; i < n_paths/2; ++i)
+    {
+        const double z = Z(rng);
+        const double ST1 = S * std::exp(drift + vol * z);
+        const double ST2 = S * std::exp(drift - vol * z);
+        const double p  = disc * ((std::max(ST1 - K, 0.0)+std::max(ST2 - K, 0.0))/2);
+        sum+=p;
+        sum_sq+=p*p;
+    }
+    double mean = sum/(n_paths/2);
+    double s2 = (sum_sq - (n_paths/2)*mean*mean)/(n_paths/2 - 1);
+    double std_err = std::sqrt(s2/(n_paths/2));
+    res.price=mean;
+    res.std_err=std_err;
+    return res;
+}

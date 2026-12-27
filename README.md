@@ -18,6 +18,7 @@ A C++17 option pricer that compares the Black-Scholes closed-form solution with 
 ## Build & Run
 
 Requires a C++17 compiler, CMake 3.16+ and Ninja.
+Tested with g++ 16.1.0 (MSYS2 UCRT64) on Windows.
 
 ### Commands
 ```
@@ -26,6 +27,6 @@ cmake --build build
 .\build\pricer.exe
 ```
 ### What each step does
-1. **Configure** (`cmake -S . -B build -G Ninja`): Cmake reads the CMakeLists.txt file and system environment(available compilers,libraries and headers). 
-2. **Compile** (`cmake --build build`): Cmake invokes Ninja which compiles each .cpp file with changes independently.
-3. **Link** (same command): Once all the .cpp files are compiled, Ninja invokes the linker to gather all object files.
+1. **Configure** (`cmake -S . -B build -G Ninja`): CMake reads the CMakeLists.txt file and system environment(available compilers,libraries and headers). It writes the build files into build/, only need to run it again after moving the folder or changing settings
+2. **Compile** (`cmake --build build`): CMake invokes Ninja which compiles each .cpp file with changes independently.
+3. **Link** (same command): Once all the .cpp files are compiled, Ninja invokes the linker to gather all object files. It links the object files into pricer.exe

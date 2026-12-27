@@ -2,8 +2,10 @@
 #include <iomanip> 
 #include <cmath>
 #include <cstdio>
+#include <fstream>
 #include "black_scholes.hpp"
 #include "monte_carlo.hpp"
+#include <chrono>
 
 using namespace std;
 
@@ -50,6 +52,7 @@ int main() {
     MCResult mc2=mc_call(100, 100, 0.05, 0.2, 1, 10000, 42);
     MCResult mc3=mc_call(100, 100, 0.05, 0.2, 1, 100000, 42);
     MCResult mc4=mc_call(100, 100, 0.05, 0.2, 1, 1000000, 42);
+    MCResult mc5=mc_call_antithetic(100, 100, 0.05, 0.2, 1, 1000000, 42);
 
 
     cout<<"n=1000:"<<endl<<"mc="<<mc1.price<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" std_error "<<mc1.std_err<<endl;
@@ -60,5 +63,41 @@ int main() {
     cout<<"CI:"<<"["<<mc3.price- 1.96*mc3.std_err<<","<<mc3.price+ 1.96*mc3.std_err<<"]"<<endl;
     cout<<"n=1000000:"<<endl<<"mc="<<mc4.price<<" bs="<<bs_call(100,100,0.05,0.2,1)<<" std_error "<<mc4.std_err<<endl;
     cout<<"CI:"<<"["<<mc4.price- 1.96*mc4.std_err<<","<<mc4.price+ 1.96*mc4.std_err<<"]"<<endl;
+    cout << "antithetic: mc=" << mc5.price << " std_error " << mc5.std_err
+     << " CI:[" << mc5.price - 1.96 * mc5.std_err << "," << mc5.price + 1.96 * mc5.std_err << "]\n";
+
+    std::ofstream f("results/convergence.csv");
+    if (!f) {
+    std::cout << "Could not open results/convergence.csv\n";
+    return 1;
+}
+
+    f << std::fixed << std::setprecision(6);
+    f << "n,price,std_err,ci_low,ci_high,abs_error\n";
+
+    const double bs = bs_call(S, K, r, sigma, T);
+
+    for (int n : {1000, 10000, 100000, 1000000, 10000000}) {
+        MCResult c = mc_call(S, K, r, sigma, T, n, 42);
+        double lo  = c.price - 1.96 * c.std_err;
+        double hi  = c.price + 1.96 * c.std_err;
+        double err = std::fabs(c.price - bs);
+
+        f << n << ',' << c.price << ',' << c.std_err << ','<< lo << ',' << hi << ',' << err << '\n';
+    }
+
+    auto t0 = std::chrono::steady_clock::now();
+    MCResult c = mc_call(S, K, r, sigma, T, 1000000, 42);
+    auto t1 = std::chrono::steady_clock::now();
+    double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+
+    cout << "plain:      " << ms << " ms, price " << c.price << ", SE " << c.std_err << "\n";
+
+    auto t3 = std::chrono::steady_clock::now();
+    MCResult d = mc_call_antithetic(S, K, r, sigma, T, 1000000, 42);
+    auto t4 = std::chrono::steady_clock::now();
+    double ms2 = std::chrono::duration<double, std::milli>(t4 - t3).count();
+
+    cout << "antithetic:      " << ms2 << " ms, price " << d.price << ", SE " << d.std_err << "\n";
     return 0;
 }
