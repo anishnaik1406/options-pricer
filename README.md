@@ -30,3 +30,12 @@ cmake --build build
 1. **Configure** (`cmake -S . -B build -G Ninja`): CMake reads the CMakeLists.txt file and system environment(available compilers,libraries and headers). It writes the build files into build/, only need to run it again after moving the folder or changing settings
 2. **Compile** (`cmake --build build`): CMake invokes Ninja which compiles each .cpp file with changes independently.
 3. **Link** (same command): Once all the .cpp files are compiled, Ninja invokes the linker to gather all object files. It links the object files into pricer.exe
+
+## Notes
+1. Antithetic speed comparison table
+Method	Build	Time (median)	Std error
+Plain	Release (-O3)	85.3 ms	0.0147
+Antithetic	Release (-O3)	49.2 ms	0.0104
+Plain	Debug	180.5 ms	0.0147
+Antithetic	Debug	102.8 ms	0.0104
+Antithetic is about 1.7× faster.Overall, antithetic is about 3.5× more efficient. Efficiency means accuracy per second, measured as 1 / (SE² × time).The Release build is about 2.1× faster than Debug

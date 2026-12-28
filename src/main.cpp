@@ -99,5 +99,25 @@ int main() {
     double ms2 = std::chrono::duration<double, std::milli>(t4 - t3).count();
 
     cout << "antithetic:      " << ms2 << " ms, price " << d.price << ", SE " << d.std_err << "\n";
+
+    
+
+    cout<<"Testing Greeks at S=K=100, r=0.05, sigma=0.2, T=1"<<endl;
+    cout<<"Delta Call:"<<bs_delta_call(100,100,0.05,0.2,1)<<endl;
+    cout<<"Delta put:"<<bs_delta_put(100,100,0.05,0.2,1)<<endl;
+    cout<<"Gamma:"<<bs_gamma(100,100,0.05,0.2,1)<<endl;
+    cout<<"Vega:"<<bs_vega(100,100,0.05,0.2,1)<<endl;
+    cout<<"Vega with changed T=0.5 :"<<bs_vega(100,100,0.05,0.2,0.5)<<endl;
+
+    cout<<"Finite difference checks:"<<endl;
+    double h = 0.01;
+    double fd_delta = (bs_call(S+h,K,r,sigma,T) - bs_call(S-h,K,r,sigma,T)) / (2*h);
+    double fd_gamma = (bs_call(S+h,K,r,sigma,T) - 2*bs_call(S,K,r,sigma,T) + bs_call(S-h,K,r,sigma,T)) / (h*h);
+    double fd_vega  = (bs_call(S,K,r,sigma+h,T) - bs_call(S,K,r,sigma-h,T)) / (2*h);
+    cout<<"For delta"<<fd_delta<<endl;
+    cout<<"For gamma"<<fd_gamma<<endl;
+    cout<<"For vega"<<fd_vega<<endl;
+    
+
     return 0;
 }
