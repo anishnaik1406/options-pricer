@@ -85,3 +85,25 @@ MCResult mc_call_antithetic(double S, double K, double r, double sigma, double T
     res.std_err=std_err;
     return res;
 }
+
+double mc_delta(double S, double K, double r, double sigma, double T, int n_paths, unsigned seed,double h){
+
+    double up=mc_call(S+h,K,r,sigma,T,n_paths,seed).price;
+    double down=mc_call(S-h,K,r,sigma,T,n_paths,seed).price;
+    return(up-down)/(2*h);
+}
+
+double mc_gamma(double S, double K, double r, double sigma, double T, int n_paths, unsigned seed,double h){
+
+    double up=mc_call(S+h,K,r,sigma,T,n_paths,seed).price;
+    double down=mc_call(S-h,K,r,sigma,T,n_paths,seed).price;
+    double mid=mc_call(S,K,r,sigma,T,n_paths,seed).price;
+    return(up-2*mid+down)/(h*h);
+}
+
+double mc_vega(double S, double K, double r, double sigma, double T, int n_paths, unsigned seed,double h){
+
+    double up=mc_call(S,K,r,sigma+h,T,n_paths,seed).price;
+    double down=mc_call(S,K,r,sigma-h,T,n_paths,seed).price;
+    return(up-down)/(2*h);
+}

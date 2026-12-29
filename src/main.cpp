@@ -114,9 +114,15 @@ int main() {
     double fd_delta = (bs_call(S+h,K,r,sigma,T) - bs_call(S-h,K,r,sigma,T)) / (2*h);
     double fd_gamma = (bs_call(S+h,K,r,sigma,T) - 2*bs_call(S,K,r,sigma,T) + bs_call(S-h,K,r,sigma,T)) / (h*h);
     double fd_vega  = (bs_call(S,K,r,sigma+h,T) - bs_call(S,K,r,sigma-h,T)) / (2*h);
-    cout<<"For delta"<<fd_delta<<endl;
-    cout<<"For gamma"<<fd_gamma<<endl;
-    cout<<"For vega"<<fd_vega<<endl;
+    cout<<"For delta "<<fd_delta<<endl;
+    cout<<"For gamma "<<fd_gamma<<endl;
+    cout<<"For vega "<<fd_vega<<endl;
+
+    cout<<"Testing Monte Carlo Greeks"<<endl;
+    int n = 1000000;
+    cout<<"MC delta: "<<mc_delta(S,K,r,sigma,T,n,42,1.0)<<"  (analytic " << bs_delta_call(S,K,r,sigma,T)<<")\n";
+    cout<<"MC gamma: "<<mc_gamma(S,K,r,sigma,T,n,42,1.0)<<"  (analytic " << bs_gamma(S,K,r,sigma,T)<<")\n";
+    cout<<"MC vega:  "<<mc_vega (S,K,r,sigma,T,n,42,0.01)<<"  (analytic " << bs_vega(S,K,r,sigma,T)<<")\n";
     
 
     return 0;
