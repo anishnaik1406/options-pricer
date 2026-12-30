@@ -124,6 +124,11 @@ int main() {
     cout<<"MC gamma: "<<mc_gamma(S,K,r,sigma,T,n,42,1.0)<<"  (analytic " << bs_gamma(S,K,r,sigma,T)<<")\n";
     cout<<"MC vega:  "<<mc_vega (S,K,r,sigma,T,n,42,0.01)<<"  (analytic " << bs_vega(S,K,r,sigma,T)<<")\n";
     
+    cout<<"Testing Asian options"<<endl;
+    MCResult as1=mc_asian_call(100, 100, 0.05, 0.2, 1, 1, 1000000, 42);
+    MCResult as2=mc_asian_call(100, 100, 0.05, 0.2, 1, 252, 100000, 42);
+    cout<<as1.price<<" "<<as2.price<<endl;
+
 
     return 0;
 }
